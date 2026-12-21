@@ -1,0 +1,4 @@
+interface:
+  display_name: "前端交互图鉴"
+  short_description: "设计与验证前端交互，优化配色和排版，评审使用体验与无障碍"
+  default_prompt: "请用 $frontend-interaction 检查当前界面最重要的一条操作路径，修复交互问题并验证键盘、触屏和失败恢复。"

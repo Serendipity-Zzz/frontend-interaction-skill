@@ -1,0 +1,91 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>折页 · 林青的个人博客</title><style>:root{--img9:url(../assets/9.jpg);--img6:url(../assets/6.jpg);--img1:url(../assets/1.jpg);}
+
+*{box-sizing:border-box}
+body{margin:0;color:#24251f;background:#faf9f3;font:16px/1.8 Georgia,SimSun,serif;--red:#b33e20}
+main{width:min(1160px,90vw);margin:auto}
+button,input{font:inherit;color:inherit;background:none;border:none;padding:0}
+button{cursor:pointer}
+button:hover{color:var(--red)}
+nav,.actions,header,.by,.row{display:flex;align-items:center;justify-content:space-between;gap:18px}
+nav{padding:26px 0;border-bottom:2px solid}
+nav button:first-child{font-weight:bold;font-size:24px;margin-right:auto}
+nav span,.cat,small{color:var(--red);font:12px/1.5 monospace;letter-spacing:.1em}
+h1{font:normal 7vw/1 Georgia,SimSun,serif;letter-spacing:-.08em;margin:3.6vw 0}
+header p{max-width:24em;font-size:14px}
+#lead{display:grid;grid-template-columns:63% auto;gap:4%;align-items:center;border-block:1px solid;padding:24px 0}
+.pic{display:block;aspect-ratio:1.78;background:var(--pic,var(--img9)) center/cover;width:100%;transition:filter .4s}
+button.pic:hover{filter:sepia(.45)}
+h2{font-size:clamp(26px,3vw,48px);line-height:1.4;font-weight:400;margin:12px 0}
+p{color:#64645a}
+.read{border-bottom:1px solid;margin-top:12px}
+.actions{padding:26px 0;border-bottom:1px solid #3333;flex-wrap:wrap}
+.actions button[aria-pressed=true],nav button[aria-pressed=true]{color:var(--red);text-decoration:underline;text-underline-offset:7px}
+input{margin-left:auto;width:14em;border-bottom:1px solid #777;padding:5px 0}
+.row{padding:24px 0;border-bottom:1px solid #3333}
+.row .title{font-size:22px;text-align:left;flex:1}
+.row .thumb{width:84px;height:65px;background:var(--pic) center/cover}
+.row span{color:#666}
+.star{font-size:23px;color:var(--red)}
+article{max-width:710px;margin:38px auto 80px;font-size:19px;animation:in .45s}
+article p{line-height:2.1;color:inherit;margin:1.6em 0}
+article .pic{margin:32px 0}
+#progress{position:fixed;top:0;height:3px;left:0;background:var(--red)}
+.large article{font-size:23px}
+.night{background:#232622;color:#eee9df}
+.night p,.night .row span{color:#c8cabf}
+.night small,.night button[aria-pressed=true],.night .star{color:#ffac85}
+.night .row{border-color:#eee4}
+footer{margin:60px 0;font-size:13px}
+dialog{max-width:min(90%,450px);border:0;padding:32px;background:#faf9f3}
+dialog::backdrop{background:#25262188}
+[hidden]{display:none!important}
+@keyframes in{from{opacity:0;transform:translateY(16px)}
+}
+
+@media(max-width:700px){header{display:block}
+header p{font-size:13px}
+h1{font-size:13vw;margin-top:40px}
+#lead{display:block}
+.pic{margin-bottom:14px}
+nav{gap:12px;font-size:14px}
+nav button:first-child{font-size:20px}
+nav span,.row span{display:none}
+.actions{gap:13px}
+input{width:100%}
+.row{gap:10px}
+.row .title{font-size:18px}
+.row .thumb{width:60px}
+.row small{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){article{animation:none}
+}
+
+</style><body><div id=progress></div><main><nav><button id=home>折页 <span>　FOLIO / 林青</span></button><button id=save>书签 <b>0</b></button><button id=night>夜读</button><button id=about>关于我</button></nav>
+<div id=feed><header><h1>行走的边角料</h1><p>我是林青，在京都学拍照。<br>这里写散步时看到的小事，每两周更新一篇。</p></header>
+<section id=lead><button class=pic aria-label=阅读本期文章></button><div><small>本期随笔　/　VOL. 06</small><h2>在日落之前，<br>走过那条坡道</h2><p>一整条街的人都在等灯亮。我站在卖茶的小店门外，看一位老人收起门口的凳子。</p><button class=read>阅读全文　↗</button></div></section>
+<div class=actions><button>全部</button><button>散步</button><button>摄影</button><button>书信</button><input type=search placeholder="搜索文章与正文" aria-label=搜索文章></div>
+<div id=list></div></div><article hidden></article><footer>© 林青　/　折页　　个人写作样刊</footer></main><dialog><h2>你好，我是林青。</h2><p>从杭州搬到京都之后，我开始沿着电车线散步。折页是我的私人刊物。这里的照片、片段和信件，按我走过的日子排列。</p><button>继续阅读 ↗</button></dialog>
+<script>
+const posts=[
+['在日落之前，走过那条坡道','散步',9,'一整条街的人都在等灯亮。我站在卖茶的小店门外，看一位老人收起门口的凳子。','凳子上留着一圈茶渍，像在木头上又添了一圈年轮。老人用围裙擦了两下，见我看着他，把凳子重新放了下来，示意我坐。','从这个高度看出去，坡道像一张正慢慢对折的纸。人群从折痕里走上来，影子先到，话音随后。','灯亮的时候我没有拍照。茶端了出来，杯底刚好放进那一圈浅痕里。'],
+['等云离开取景框','摄影',1,'雪还没化，山脚下租给我脚架的人说，十分钟后云就散了。','我在石头上坐了四十分钟。每隔几分钟，山峰从一个不同的缺口露出来。我把光圈收小一档，又打开，再收小。','回去整理照片才发现，最喜欢的一张只看得见一点点山尖。它像纸面上写到一半就停下的字，剩余的地方，足够装下一场雪。'],
+['写给搬家那天的自己','书信',6,'如果只能带走一样东西，就带走那本夹着树叶的字典吧。','你总怕叶片碎掉，所以很久没有翻到那个字了。今天我把它取出来，叶脉还在，纸上多了两道浅黄的影子。','这边的树已经绿了。等你把箱子都打开，沿着河向北走，走到桥的尽头就能看见。'],
+['山脚下的第一班车','散步',6,'车站没有时刻表。站牌后面趴着一只白猫。','天快亮的时候，有人提着一袋葱来等车。她说只要猫还没起来，就还有时间去街角买一杯热豆浆。','我回到原处，猫正慢条斯理地伸懒腰，远处拐弯的地方出现了两盏灯。']]
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),stored=new Set()
+try{for(let i of JSON.parse(localStorage.folioMarks||'[]'))stored.add(i)}catch{}
+let tag='全部',marks=false,back=0,index=-1
+function star(i){return `<button class=star aria-label="收藏文章" aria-pressed="${stored.has(i)}" onclick="bookmark(${i})">${stored.has(i)?'★':'☆'}</button>`}
+function bookmark(i){if(stored.has(i))stored.delete(i);else stored.add(i);try{localStorage.folioMarks=JSON.stringify([...stored])}catch{}draw();if(index>=0){$('article .star').outerHTML=star(i);$('article .star').focus()}}
+function draw(){
+let query=$('input').value.trim();$('#save b').textContent=stored.size;$('#save').ariaPressed=String(marks);$('#lead').hidden=marks||tag!=='全部'||!!query
+all('.actions button').forEach(b=>b.ariaPressed=String(tag===b.textContent))
+$('#list').innerHTML=posts.map(([t,c,img],i)=>((marks&&!stored.has(i))||(tag!=='全部'&&c!==tag)||!posts[i].join(' ').includes(query))?'':`<div class=row><div class=thumb style="--pic:var(--img${img})"></div><small>06.${28-7*i}　${c}</small><button class=title onclick="readPost(${i})">${t}</button>${star(i)}</div>`).join('')||'<p>暂无匹配的文章。<button onclick="reset()">查看全部</button></p>'}
+function readPost(i){if(index<0)back=scrollY;index=i;let [t,c,img,...body]=posts[i];$('#feed').hidden=true;$('article').hidden=false;$('article').innerHTML=`<div class=by><button onclick="leave()">← 返回</button><button onclick="document.body.classList.toggle('large')">字号 A / A⁺</button>${star(i)}</div><small>林青　／　${c}</small><h2>${t}</h2><div class=pic style="--pic:var(--img${img})"></div>${body.map(p=>'<p>'+p+'</p>').join('')}<button class=read onclick="readPost(${(i+1)%posts.length})">下一篇　${posts[(i+1)%posts.length][0]} →</button>`;scrollTo(0,0);$('article button').focus({preventScroll:true});progress()}
+function leave(){index=-1;$('article').hidden=true;$('#feed').hidden=false;draw();scrollTo(0,back);progress()}
+function reset(){marks=false;tag='全部';$('input').value='';back=0;leave()}
+function progress(){$('#progress').style.width=(index<0?0:scrollY/Math.max(1,document.body.scrollHeight-innerHeight)*100)+'%'}
+onscroll=progress;$('#home').onclick=reset;$('#save').onclick=()=>{let v=!marks;reset();marks=v;draw()}
+$('#night').onclick=()=>$('#night').textContent=document.body.classList.toggle('night')?'日间':'夜读'
+$('#about').onclick=()=>$('dialog').showModal();$('dialog button').onclick=()=>$('dialog').close()
+$('input').oninput=draw;all('.actions button').forEach(b=>b.onclick=()=>{tag=b.textContent;draw()});all('#lead button').forEach(b=>b.onclick=()=>readPost(0));draw()
+</script></body></html>
